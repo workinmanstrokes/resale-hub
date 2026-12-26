@@ -15,6 +15,8 @@ A mobile "selling hub" for resellers, by **Diddlerrr**:
 
 Unsupported marketplaces are never faked; the Publish screen lists them as "Not available for publishing" and only lets you select ones that really publish.
 
+**Start here for scope/trust:** [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md) is the locked one-page spec (real single-seller storefront, not a simulation; core loop Find → List → Sell; money/trust rules; monetisation = resale margin, no buyer fees/ads/subscription; never seed fake listings — launch gate is 20–30 real photographed items across 3–4 categories). The buyer-facing version is `web/trust.html` (Trust & money), linked from the shop front. [docs/TESTER_REVIEW.md](docs/TESTER_REVIEW.md) is the evidence pack for the next review: end-to-end loop script (list → find by search → buy → confirmation), screenshot checklist, and desktop/mobile device matrix.
+
 ## Layout
 
 ```
