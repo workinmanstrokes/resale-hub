@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fdf6ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -11,10 +12,15 @@
 <meta name="description" content="Buy direct from Diddler Deals by Diddlerrr.">
 <meta property="og:title" content="Diddler Deals — Shop direct">
 <meta property="og:description" content="Buy direct from Diddler Deals by Diddlerrr. Secure checkout, shipped by the seller.">
-<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/icons/og-image.png">
+<link rel="stylesheet" href="/style.css?v=20261231">
 <link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/" aria-label="Diddler Deals — home">
@@ -24,148 +30,233 @@
         <span class="brand-sub">by Diddlerrr</span>
       </span>
     </a>
-    <nav>
-      <a href="/">Shop</a>
-      <a href="/trust.html">Trust &amp; money</a>
-      <a class="cart-link" href="/cart.html">Cart <span class="badge" data-cart-count hidden></span></a>
+    <nav aria-label="Main">
+      <a class="nav-home" href="/">Shop</a>
+      <a href="/trust.html"><span class="long">Trust &amp; money</span><span class="short">Trust</span></a>
+      <a class="cart-link" href="/cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="cart-label">Cart</span> <span class="badge" data-cart-count hidden></span><span class="sr"> items in cart</span></a>
     </nav>
   </div>
 </header>
-<main>
-  <p><a href="/">&larr; Back to shop</a></p>
-  <p class="notice error" id="error" hidden></p>
-  <p class="notice" id="loading">Loading item…</p>
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Back to shop</a><span class="here" id="crumb-title" aria-hidden="true"></span></nav>
+  <div class="state error-state" id="error-box" hidden>
+    <div class="state-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg></div>
+    <h2 id="error-title">We couldn't open this item</h2>
+    <p class="notice error" id="error" hidden></p>
+    <p>It may have sold, or the link may be incomplete. Everything for sale is on the shop page.</p>
+    <div class="actions"><a class="btn" href="/#shop">Browse the shop</a><button type="button" class="btn ghost" id="retry">Try again</button></div>
+  </div>
+  <div class="detail" id="loading" role="status" aria-label="Loading item…">
+    <div class="gallery"><div class="main sk thumb"></div></div>
+    <div class="buybox"><div class="sk line w80" style="height:26px"></div><div class="sk line w40" style="margin-top:14px;height:30px"></div><div class="sk line w60" style="margin-top:22px"></div><div class="sk line w80" style="margin-top:10px"></div><div class="sk line w60" style="margin-top:10px"></div></div>
+  </div>
   <div class="detail" id="detail" hidden>
     <div class="gallery">
-      <div class="main"><img id="main-photo" src="" alt=""></div>
-      <div class="thumbs" id="thumbs"></div>
+      <div class="main" id="main-photo-wrap"><img id="main-photo" src="" alt=""></div>
+      <div class="thumbs" id="thumbs" aria-label="Photos"></div>
     </div>
     <div class="buybox">
       <h1 id="title"></h1>
       <div class="price" id="price"></div>
-      <div class="meta" id="meta"></div>
+      <div class="chips" id="chips"></div>
+      <p class="meta sr" id="meta"></p>
       <p class="desc" id="desc"></p>
-      <div class="row">
-        <label class="qty">Qty <input type="number" id="qty" value="1" min="1" max="99" inputmode="numeric"></label>
-        <button class="btn" id="add" type="button">Add to cart</button>
+      <div class="buy-row">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" id="qty-minus" aria-label="One less">−</button>
+          <input class="qty-input" type="number" id="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity">
+          <button type="button" id="qty-plus" aria-label="One more">+</button>
+        </div>
+        <button class="btn" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg> Add to cart</button>
         <button class="btn secondary" id="buy-now" type="button">Buy now</button>
       </div>
-      <p class="notice ok" id="added" hidden>Added to your cart.</p>
-      <p class="trust-note"><span class="mark" aria-hidden="true">✓</span> Secure checkout via Stripe &nbsp;·&nbsp; Ships fast &nbsp;·&nbsp; Seller-verified &nbsp;·&nbsp; <a href="/trust.html">Fees, shipping &amp; returns</a></p>
-      <div class="share">
-        <h2>Share this item</h2>
-        <div class="row">
-          <button type="button" id="share-native">Share…</button>
-          <button type="button" id="share-copy">Copy link</button>
-          <a id="share-x" href="#" target="_blank" rel="noopener">Post on X</a>
-          <a id="share-fb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
-          <a id="share-mail" href="#">Share by email</a>
+      <p class="notice ok" id="added" hidden>Added to your cart. <a href="/cart.html">View cart</a></p>
+      <ul class="trust-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure checkout via Stripe — the shop never sees your card</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> Ships fast, straight from the seller</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Seller-verified: the seller has this item in hand</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg> <a href="/trust.html">Fees, shipping &amp; returns</a></li>
+      </ul>
+      <details class="share">
+        <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg> Share or promote this item <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="share-body">
+          <div class="row">
+            <button type="button" class="chip-btn" id="share-native">Share…</button>
+            <button type="button" class="chip-btn" id="share-copy">Copy link</button>
+            <a class="chip-btn" id="share-x" href="#" target="_blank" rel="noopener">Post on X</a>
+            <a class="chip-btn" id="share-fb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+            <a class="chip-btn" id="share-mail" href="#">Share by email</a>
+          </div>
+          <div class="promo">
+            <label for="promo-text"><strong>Promote it</strong> — copy-ready post text:</label>
+            <textarea id="promo-text" readonly></textarea>
+            <div class="row"><button type="button" class="chip-btn" id="promo-copy">Copy post text</button></div>
+          </div>
         </div>
-        <div class="promo">
-          <label for="promo-text"><strong>Promote it</strong> — copy-ready post text:</label>
-          <textarea id="promo-text" readonly></textarea>
-          <div class="row"><button type="button" id="promo-copy">Copy post text</button></div>
-        </div>
-      </div>
+      </details>
     </div>
   </div>
 </main>
+<div class="buybar" id="buybar" aria-hidden="true">
+  <div class="bb-text"><div class="bb-title" id="bb-title"></div><div class="bb-price" id="bb-price"></div></div>
+  <button class="btn" id="bb-add" type="button" tabindex="-1">Add to cart</button>
+</div>
 <footer class="site">
   <div class="foot-in">
     <div class="foot-brand">
-      <strong>Diddler Deals</strong>
-      <span>by Diddlerrr</span>
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <div><strong>Diddler Deals</strong><span>Real items from one real seller, Diddlerrr.</span></div>
     </div>
-    <nav aria-label="Footer"><a href="/">Shop</a><a href="/trust.html">Trust &amp; money</a><a href="/privacy">Privacy Policy</a><a href="/support">Support</a><a href="/delete-account">Delete account</a></nav>
-    <span class="affil">&copy; 2026 Diddlerrr.</span>
+    <nav aria-label="Footer"><a href="/">Shop</a><a href="/trust.html">Trust &amp; money</a><a href="/support">Support</a><a href="/privacy">Privacy Policy</a><a href="/delete-account">Delete account</a></nav>
+    <nav class="foot-seller" aria-label="For the seller"><span>For the seller:</span><a href="/orders.html">Orders</a><a href="/post-everywhere">Post everywhere</a></nav>
+    <p class="affil">&copy; 2026 Diddlerrr.</p>
   </div>
 </footer>
 <script src="/config.js"></script>
-<script src="/app.js"></script>
+<script src="/app.js?v=20261231"></script>
 <script>
 (function () {
   const id = new URLSearchParams(location.search).get('id') || '';
+  const errorBox = document.getElementById('error-box');
   const errorEl = document.getElementById('error');
   const loading = document.getElementById('loading');
   const detail = document.getElementById('detail');
 
-  if (!id) {
+  function fail(err) {
     loading.hidden = true;
-    RH.showError(errorEl, new Error('No item selected.'));
+    detail.hidden = true;
+    errorBox.hidden = false;
+    RH.showError(errorEl, err);
+  }
+
+  if (!id) {
+    document.getElementById('retry').hidden = true;
+    fail(new Error('No item selected.'));
     return;
   }
 
-  RH.api('/storefront/listings/' + encodeURIComponent(id))
-    .then((l) => {
-      loading.hidden = true;
-      detail.hidden = false;
-      document.title = l.title + ' — Diddler Deals';
-      document.getElementById('title').textContent = l.title;
-      document.getElementById('price').textContent = RH.moneyDollars(l.price);
-      const meta = [l.condition || 'used', l.category || ''].filter(Boolean).join(' · ')
-        + (typeof l.stock === 'number' && l.stock <= 3 ? ' · Only ' + l.stock + ' left' : ' · In stock');
-      document.getElementById('meta').textContent = meta;
-      document.getElementById('desc').textContent = l.description || 'No description provided.';
-      const photos = (l.photos && l.photos.length ? l.photos : (l.thumbnail ? [l.thumbnail] : []));
-      const main = document.getElementById('main-photo');
-      const thumbs = document.getElementById('thumbs');
-      function show(i) {
-        main.src = photos[i] || '';
-        main.alt = l.title;
-        thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-      }
+  let wired = false;
+  function load() {
+    errorBox.hidden = true;
+    loading.hidden = false;
+    RH.api('/storefront/listings/' + encodeURIComponent(id))
+      .then(show)
+      .catch(fail);
+  }
+  document.getElementById('retry').addEventListener('click', load);
+
+  function show(l) {
+    loading.hidden = true;
+    detail.hidden = false;
+    document.title = l.title + ' — Diddler Deals';
+    document.getElementById('crumb-title').textContent = '/ ' + l.title;
+    document.getElementById('title').textContent = l.title;
+    document.getElementById('price').textContent = RH.moneyDollars(l.price);
+    const cond = l.condition || 'used';
+    const low = typeof l.stock === 'number' && l.stock <= 3;
+    const meta = [cond, l.category || ''].filter(Boolean).join(' · ')
+      + (low ? ' · Only ' + l.stock + ' left' : ' · In stock');
+    document.getElementById('meta').textContent = meta;
+    const chips = ['<span class="chip">' + RH.esc(RH.label(cond)) + '</span>'];
+    if (l.category) chips.push('<span class="chip">' + RH.esc(l.category) + '</span>');
+    chips.push(low ? '<span class="chip warn">Only ' + l.stock + ' left</span>' : '<span class="chip ok">In stock</span>');
+    document.getElementById('chips').innerHTML = chips.join('');
+    document.getElementById('desc').textContent = l.description || 'No description provided.';
+
+    const photos = (l.photos && l.photos.length ? l.photos : (l.thumbnail ? [l.thumbnail] : []));
+    const main = document.getElementById('main-photo');
+    const thumbs = document.getElementById('thumbs');
+    thumbs.innerHTML = '';
+    function showPhoto(i) {
+      main.src = photos[i] || '';
+      main.alt = l.title + (photos.length > 1 ? ' — photo ' + (i + 1) + ' of ' + photos.length : '');
+      thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    }
+    if (photos.length > 1) {
       photos.forEach((p, i) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-pressed', String(i === 0));
         b.innerHTML = '<img src="' + RH.esc(p) + '" alt="Photo ' + (i + 1) + '">';
-        b.addEventListener('click', () => show(i));
+        b.addEventListener('click', () => showPhoto(i));
         thumbs.appendChild(b);
       });
-      if (photos.length) show(0);
-      else main.alt = 'No photo';
+    }
+    if (photos.length) showPhoto(0);
+    else document.getElementById('main-photo-wrap').innerHTML = RH.noPhoto();
 
-      const qtyInput = document.getElementById('qty');
-      qtyInput.max = String(Math.max(1, Math.min(99, typeof l.stock === 'number' ? l.stock : 1)));
-      const qty = () => Math.max(1, Math.min(Number(qtyInput.max), Number(qtyInput.value) || 1));
-      document.getElementById('add').addEventListener('click', () => {
-        RH.addToCart(l.id, qty());
-        document.getElementById('added').hidden = false;
-      });
-      document.getElementById('buy-now').addEventListener('click', () => {
-        RH.addToCart(l.id, qty());
-        location.href = '/cart.html';
-      });
+    document.getElementById('bb-title').textContent = l.title;
+    document.getElementById('bb-price').textContent = RH.moneyDollars(l.price);
+    if (wired) return;
+    wired = true;
 
-      // Share / promote
-      const url = RH.itemUrl(l.id);
-      const text = RH.shareText(l);
-      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
-      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
-      document.getElementById('share-mail').href = 'mailto:?subject=' + encodeURIComponent(text) + '&body=' + encodeURIComponent(url);
-      document.getElementById('share-copy').addEventListener('click', async (e) => {
-        const ok = await RH.copyText(url);
-        e.target.textContent = ok ? 'Link copied!' : 'Copy failed — long-press the address bar to copy';
-      });
-      document.getElementById('share-native').addEventListener('click', async () => {
-        if (navigator.share) {
-          try { await navigator.share({ title: l.title, text, url }); } catch { /* user cancelled */ }
-        } else {
-          await RH.copyText(url);
-          alert('Sharing is not supported in this browser — the link was copied instead.');
-        }
-      });
-      const promo = 'For sale: ' + l.title + ' — ' + RH.moneyDollars(l.price) + ' (' + (l.condition || 'used') + '). Buy direct here: ' + url;
-      document.getElementById('promo-text').value = promo;
-      document.getElementById('promo-copy').addEventListener('click', async (e) => {
-        const ok = await RH.copyText(promo);
-        e.target.textContent = ok ? 'Copied!' : 'Copy failed';
-      });
-    })
-    .catch((err) => {
-      loading.hidden = true;
-      RH.showError(errorEl, err);
+    const qtyInput = document.getElementById('qty');
+    const minus = document.getElementById('qty-minus');
+    const plus = document.getElementById('qty-plus');
+    qtyInput.max = String(Math.max(1, Math.min(99, typeof l.stock === 'number' ? l.stock : 1)));
+    const qty = () => Math.max(1, Math.min(Number(qtyInput.max), Number(qtyInput.value) || 1));
+    function syncQty() {
+      qtyInput.value = String(qty());
+      minus.disabled = qty() <= 1;
+      plus.disabled = qty() >= Number(qtyInput.max);
+    }
+    minus.addEventListener('click', () => { qtyInput.value = String(qty() - 1); syncQty(); });
+    plus.addEventListener('click', () => { qtyInput.value = String(qty() + 1); syncQty(); });
+    qtyInput.addEventListener('change', syncQty);
+    syncQty();
+
+    function add(fromBar) {
+      RH.addToCart(l.id, qty());
+      document.getElementById('added').hidden = false;
+      // The buy bar sits where the inline note can't be seen, so pop a message.
+      if (fromBar) RH.toast('Added to your cart', 'View cart', '/cart.html');
+    }
+    document.getElementById('add').addEventListener('click', () => add(false));
+    document.getElementById('bb-add').addEventListener('click', () => add(true));
+    document.getElementById('buy-now').addEventListener('click', () => {
+      RH.addToCart(l.id, qty());
+      location.href = '/cart.html';
     });
+
+    // Phones: show a slim buy bar once the main Add to cart button scrolls away.
+    const bar = document.getElementById('buybar');
+    document.body.classList.add('has-buybar');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        const off = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+        bar.classList.toggle('show', off);
+        bar.setAttribute('aria-hidden', String(!off));
+        document.getElementById('bb-add').tabIndex = off ? 0 : -1;
+      }).observe(document.getElementById('add'));
+    }
+
+    // Share / promote
+    const url = RH.itemUrl(l.id);
+    const text = RH.shareText(l);
+    document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+    document.getElementById('share-mail').href = 'mailto:?subject=' + encodeURIComponent(text) + '&body=' + encodeURIComponent(url);
+    document.getElementById('share-copy').addEventListener('click', async (e) => {
+      const ok = await RH.copyText(url);
+      e.currentTarget.textContent = ok ? 'Link copied!' : 'Copy failed — long-press the address bar to copy';
+    });
+    document.getElementById('share-native').addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: l.title, text, url }); } catch { /* user cancelled */ }
+      } else {
+        const ok = await RH.copyText(url);
+        RH.toast(ok ? 'Link copied — paste it anywhere' : 'Copy failed — long-press the address bar to copy');
+      }
+    });
+    const promo = 'For sale: ' + l.title + ' — ' + RH.moneyDollars(l.price) + ' (' + cond + '). Buy direct here: ' + url;
+    document.getElementById('promo-text').value = promo;
+    document.getElementById('promo-copy').addEventListener('click', async (e) => {
+      const ok = await RH.copyText(promo);
+      e.currentTarget.textContent = ok ? 'Copied!' : 'Copy failed';
+    });
+  }
+
+  load();
 })();
 </script>
 </body>
