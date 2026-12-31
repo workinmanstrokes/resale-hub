@@ -318,7 +318,7 @@ async function finalizePaidOrder(orderRef, session) {
       }
       const stock = typeof lSnap.data().stock === 'number' ? lSnap.data().stock : 1;
       const next = Math.max(0, stock - line.qty);
-      if (next < stock - line.qty) stockIssue = true;
+      if (stock < line.qty) stockIssue = true;
       tx.update(listingRef, { stock: next, updatedAt: FieldValue.serverTimestamp() });
     }
     if (stockIssue) updates.stockIssue = true;
@@ -484,14 +484,14 @@ router.post(
     const title = typeof b.title === 'string' ? b.title.trim() : '';
     if (!title || title.length > 80) throw new HttpError(400, 'A listing needs a title (1-80 characters).');
     const price = Number(b.price);
-    if (!Number.isFinite(price) || price < 0) throw new HttpError(400, 'A listing needs a price of $0 or more.');
+    if (!Number.isFinite(price) || price <= 0) throw new HttpError(400, 'A listing needs a price greater than $0.');
     const condition = b.condition == null ? 'used' : b.condition;
     if (!['new', 'used', 'refurbished'].includes(condition)) throw new HttpError(400, 'Condition must be new, used or refurbished.');
     const category = typeof b.category === 'string' ? b.category.slice(0, 80) : '';
     const description = typeof b.description === 'string' ? b.description.slice(0, 2000) : '';
     const photos = Array.isArray(b.photos) ? b.photos.filter(p => typeof p === 'string' && /^https?:\/\//.test(p)).slice(0, 12) : [];
     const thumbnail = typeof b.thumbnail === 'string' ? b.thumbnail : null;
-    if (thumbnail && thumbnail.length > 60000) throw new HttpError(400, 'Thumbnail is too large (60,000 character limit).');
+    if (thumbnail && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(thumbnail) || thumbnail.length > 60000)) throw new HttpError(400, 'Thumbnail must be a small base64 JPEG/PNG/WebP data URL (60,000 character limit).');
     const cfg = sellerConfigOr503();
     const now = FieldValue.serverTimestamp();
     const doc = {
