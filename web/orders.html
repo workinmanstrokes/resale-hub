@@ -9,10 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>Seller orders — Diddler Deals</title>
 <meta name="description" content="Seller order view for Diddler Deals.">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261231">
 <link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#fdf6ec">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/" aria-label="Diddler Deals — home">
@@ -22,23 +27,25 @@
         <span class="brand-sub">by Diddlerrr</span>
       </span>
     </a>
-    <nav><a href="/">Shop</a></nav>
+    <nav aria-label="Seller">
+      <a class="nav-home" href="/">Shop</a><a href="/orders.html" aria-current="page">Orders</a><a href="/post-everywhere"><span class="long">Post everywhere</span><span class="short">Post</span></a>
+    </nav>
   </div>
 </header>
-<main>
-  <h1>Seller orders</h1>
+<main id="main">
+  <div class="page-head"><h1>Seller orders</h1></div>
   <p class="meta">Sign in with the same account you use in the Diddler Deals app. Only the shop owner can see orders.</p>
   <p class="notice error" id="error" hidden></p>
   <p class="notice" id="setup-note" hidden></p>
 
-  <div id="signin" class="buybox">
+  <div id="signin" class="buybox signin-box">
     <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
     <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password"></div>
     <button class="btn" id="sign-in-btn" type="button">Sign in</button>
   </div>
 
   <div id="app" class="stack" hidden>
-    <p>Signed in as <strong id="who"></strong> — <button type="button" id="sign-out-btn" class="btn secondary">Sign out</button></p>
+    <p class="signed-in"><span>Signed in as <strong id="who"></strong></span> <button type="button" id="sign-out-btn" class="btn secondary small">Sign out</button></p>
 
     <section>
       <h2>Orders</h2>
@@ -65,17 +72,18 @@
 <footer class="site">
   <div class="foot-in">
     <div class="foot-brand">
-      <strong>Diddler Deals</strong>
-      <span>by Diddlerrr</span>
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <div><strong>Diddler Deals</strong><span>Real items from one real seller, Diddlerrr.</span></div>
     </div>
-    <nav aria-label="Footer"><a href="/">Shop</a><a href="/privacy">Privacy Policy</a><a href="/support">Support</a><a href="/delete-account">Delete account</a></nav>
-    <span class="affil">&copy; 2026 Diddlerrr.</span>
+    <nav aria-label="Footer"><a href="/">Shop</a><a href="/trust.html">Trust &amp; money</a><a href="/support">Support</a><a href="/privacy">Privacy Policy</a><a href="/delete-account">Delete account</a></nav>
+    <nav class="foot-seller" aria-label="For the seller"><span>For the seller:</span><a href="/orders.html">Orders</a><a href="/post-everywhere">Post everywhere</a></nav>
+    <p class="affil">&copy; 2026 Diddlerrr.</p>
   </div>
 </footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="/config.js"></script>
-<script src="/app.js"></script>
+<script src="/app.js?v=20261231"></script>
 <script>
 (function () {
   const errorEl = document.getElementById('error');

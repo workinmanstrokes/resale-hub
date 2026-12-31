@@ -1,21 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy | Resale Hub</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.png"></head><body><header><a href="/">Resale Hub</a><p>by Diddlerrr</p></header><main>
-<h1>Privacy Policy</h1>
-<p class="muted">Effective October 30, 2026</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fdf6ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<title>Privacy Policy | Resale Hub</title>
+<meta name="description" content="How the Resale Hub app and its online service collect, use and protect your information.">
+<link rel="stylesheet" href="/style.css?v=20261231">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Diddler Deals — home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-text">
+        <span class="brand-name">Diddler Deals</span>
+        <span class="brand-sub">by Diddlerrr</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <a class="nav-home" href="/">Shop</a>
+      <a href="/trust.html"><span class="long">Trust &amp; money</span><span class="short">Trust</span></a>
+      <a class="cart-link" href="/cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="cart-label">Cart</span> <span class="badge" data-cart-count hidden></span><span class="sr"> items in cart</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="prose">
+  <div class="prose-head">
+    <span class="eyebrow">Resale Hub app</span>
+    <h1>Privacy Policy</h1>
+    <p>Effective October 30, 2026</p>
+  </div>
+  <div class="prose-body">
 <p>This policy explains what information the Resale Hub mobile app and its online service (together, &ldquo;Resale Hub&rdquo;) collect, how it is used, and the choices you have. Resale Hub is developed by <strong>Diddlerrr</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Contact: <a href="mailto:mscofield1588@gmail.com">mscofield1588@gmail.com</a>.</p>
 
 <h2>Who Resale Hub is for</h2>
 <p>Resale Hub is intended for adults aged <strong>18 and older</strong>. You must be at least 18 to create an account. Resale Hub is not directed to children or teens under 18, and we do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has created an account, contact us and we will delete the account and its data. Selling on eBay is also subject to eBay&rsquo;s own age requirements.</p>
 
 <h2>Information we collect</h2>
-<table>
+<div class="table-wrap"><table class="stack-table">
 <tr><th>Data</th><th>Why</th><th>Where it is stored</th></tr>
-<tr><td><strong>Account:</strong> email address and password</td><td>To sign you in. Passwords are handled by Firebase Authentication and stored only in hashed form; we never see them.</td><td>Google Firebase Authentication</td></tr>
-<tr><td><strong>Listings:</strong> title, description, price, condition, category, chosen eBay category, and publishing status (eBay listing ID and link)</td><td>To save your listings and publish them where you choose</td><td>Google Cloud Firestore</td></tr>
-<tr><td><strong>Photos</strong> you take or pick for a listing</td><td>To use them in your eBay listing. The app shrinks each photo on your phone and our server passes it straight to eBay Picture Services under your own connected eBay account, which gives it an eBay picture link. We do not keep a copy. A small preview image (about 240 pixels) is saved with the listing so My Listings can show it.</td><td>eBay Picture Services (photos, via your eBay account); Google Cloud Firestore (small previews)</td></tr>
-<tr><td><strong>eBay connection</strong> (only if you connect eBay): eBay OAuth access and refresh tokens, the names and IDs of your eBay business policies (shipping, payment, returns), your inventory location key and, if you add one in the app, the ZIP/postal code items ship from</td><td>To create listings on your own eBay seller account</td><td>Google Cloud Firestore. Tokens are readable only by our server, never by the app or other users.</td></tr>
-<tr><td><strong>Search terms</strong></td><td>Sent to eBay and Etsy to fetch results. We do not save your search history.</td><td>Not stored (may appear briefly in server logs)</td></tr>
-<tr><td><strong>Technical data:</strong> IP address, request times, error logs, short-lived rate-limit counters</td><td>Security, abuse prevention (rate limiting) and fixing problems</td><td>Our API host&rsquo;s logs (Vercel) and Google Cloud Firestore. Counters are overwritten every hour and removed when you delete your account; logs are kept up to 30 days.</td></tr>
-</table>
+<tr><td data-label="Data"><strong>Account:</strong> email address and password</td><td data-label="Why">To sign you in. Passwords are handled by Firebase Authentication and stored only in hashed form; we never see them.</td><td data-label="Where it is stored">Google Firebase Authentication</td></tr>
+<tr><td data-label="Data"><strong>Listings:</strong> title, description, price, condition, category, chosen eBay category, and publishing status (eBay listing ID and link)</td><td data-label="Why">To save your listings and publish them where you choose</td><td data-label="Where it is stored">Google Cloud Firestore</td></tr>
+<tr><td data-label="Data"><strong>Photos</strong> you take or pick for a listing</td><td data-label="Why">To use them in your eBay listing. The app shrinks each photo on your phone and our server passes it straight to eBay Picture Services under your own connected eBay account, which gives it an eBay picture link. We do not keep a copy. A small preview image (about 240 pixels) is saved with the listing so My Listings can show it.</td><td data-label="Where it is stored">eBay Picture Services (photos, via your eBay account); Google Cloud Firestore (small previews)</td></tr>
+<tr><td data-label="Data"><strong>eBay connection</strong> (only if you connect eBay): eBay OAuth access and refresh tokens, the names and IDs of your eBay business policies (shipping, payment, returns), your inventory location key and, if you add one in the app, the ZIP/postal code items ship from</td><td data-label="Why">To create listings on your own eBay seller account</td><td data-label="Where it is stored">Google Cloud Firestore. Tokens are readable only by our server, never by the app or other users.</td></tr>
+<tr><td data-label="Data"><strong>Search terms</strong></td><td data-label="Why">Sent to eBay and Etsy to fetch results. We do not save your search history.</td><td data-label="Where it is stored">Not stored (may appear briefly in server logs)</td></tr>
+<tr><td data-label="Data"><strong>Technical data:</strong> IP address, request times, error logs, short-lived rate-limit counters</td><td data-label="Why">Security, abuse prevention (rate limiting) and fixing problems</td><td data-label="Where it is stored">Our API host&rsquo;s logs (Vercel) and Google Cloud Firestore. Counters are overwritten every hour and removed when you delete your account; logs are kept up to 30 days.</td></tr>
+</table></div>
 <p><strong>Camera and photo library:</strong> the app asks for access only when you add a photo to a listing, and only the photos you choose are uploaded. Resale Hub does not use your microphone, location, or contacts.</p>
 <p><strong>Etsy:</strong> Resale Hub only searches public Etsy listings. It does not connect to or collect anything from your Etsy account.</p>
 
@@ -49,5 +88,20 @@
 
 <h2>Contact</h2>
 <p>Diddlerrr &middot; <a href="mailto:mscofield1588@gmail.com">mscofield1588@gmail.com</a></p>
+  </div>
 </main>
-<footer><nav><a href="/">Home</a><a href="/privacy">Privacy Policy</a><a href="/support">Support</a><a href="/delete-account">Delete account</a></nav><p>&copy; 2026 Diddlerrr. Resale Hub is not affiliated with, endorsed by, or sponsored by eBay Inc. or Etsy, Inc. The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p></footer></body></html>
+<footer class="site">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <div><strong>Diddler Deals</strong><span>Real items from one real seller, Diddlerrr.</span></div>
+    </div>
+    <nav aria-label="Footer"><a href="/">Shop</a><a href="/trust.html">Trust &amp; money</a><a href="/support">Support</a><a href="/privacy">Privacy Policy</a><a href="/delete-account">Delete account</a></nav>
+    <nav class="foot-seller" aria-label="For the seller"><span>For the seller:</span><a href="/orders.html">Orders</a><a href="/post-everywhere">Post everywhere</a></nav>
+    <p class="affil">&copy; 2026 Diddlerrr. Resale Hub is not affiliated with, endorsed by, or sponsored by eBay Inc. or Etsy, Inc. The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/app.js?v=20261231"></script>
+</body>
+</html>
